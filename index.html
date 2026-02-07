@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>¿Quieres ser mi San Valentín? 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff8fb1, #ffb6c1, #ffc2d1);
+  overflow: hidden;
+  position: relative;
+}
+
+.card {
+  width: min(92%, 400px);
+  background: #ffffffee;
+  border-radius: 30px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+  position: relative;
+  z-index: 2;
+}
+
+.big-emoji {
+  font-size: 80px;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+h2 {
+  font-size: 24px;
+  margin-bottom: 30px;
+  color: #b03060;
+  transition: all 0.4s ease;
+}
+
+.celebrate {
+  color: #ff2e75;
+  animation: popIn 0.6s ease forwards;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 12px 30px;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+#yes {
+  background: #ff4d88;
+  color: white;
+  box-shadow: 0 10px 25px rgba(255,77,136,0.4);
+}
+
+#no {
+  background: #f3f3f3;
+  color: #666;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* Heart rain */
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  animation: fall linear forwards;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="big-emoji" id="bigEmoji">💐</div>
+  <h2 id="title">¿Quieres ser mi San Valentín?</h2>
+
+  <div class="buttons" id="buttonsContainer">
+    <button id="yes">Si ❤️</button>
+    <button id="no">No 🙊</button>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const bigEmoji = document.getElementById("bigEmoji");
+const title = document.getElementById("title");
+const buttonsContainer = document.getElementById("buttonsContainer");
+
+const noTexts = [
+  "No 🙊",
+  "¿En serio? 🥺",
+  "¿De verdad? 😭",
+  "Piénsalo 💘",
+  "Último chance 😏"
+];
+
+const emojiMatch = [
+  "💐",
+  "🥺",
+  "😭",
+  "💘",
+  "😏"
+];
+
+let noIndex = 0;
+let yesScale = 1;
+
+/* when No */
+noBtn.addEventListener("click", () => {
+  noIndex++;
+
+  if (noIndex < noTexts.length) {
+    noBtn.innerText = noTexts[noIndex];
+    bigEmoji.innerText = emojiMatch[noIndex];
+
+    yesScale += 0.2;
+    yesBtn.style.transform = `scale(${yesScale})`;
+  } else {
+    noBtn.remove(); // removing it, flex automatically centers the Yes button
+  }
+});
+
+/* when Yes */
+yesBtn.addEventListener("click", () => {
+  bigEmoji.innerText = "🥰";
+
+  buttonsContainer.style.display = "none";
+
+  title.innerText = "¡Yay 💖! ¡Sabía que dirías que sí! Este va a ser el San Valentín más dulce de todos ✨";
+  title.classList.add("celebrate");
+
+  startHeartRain();
+});
+
+/* create rain */
+function startHeartRain() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = Math.random() > 0.5 ? "❤️" : "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    heart.style.opacity = Math.random() * 0.5 + 0.5;
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }, 150);
+}
+</script>
+
+</body>
+</html>
