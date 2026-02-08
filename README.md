@@ -4,22 +4,15 @@ A fun, interactive Valentine's Day web card where users can click **Yes** or **N
 
 ## Features
 
-- Cute, responsive card design with gradient background.
 - Interactive buttons:
   - **Yes ❤️** → celebrates with heart animation and a fun message.
   - **No 🙊** → changes text and emoji to persuade the user.
-- Fun emoji animations for extra charm.
+- Fun emoji animations.
 - Fully responsive for desktop and mobile.
 
 ## Demo
 
-You can open the `index.html` file in any browser to see it in action.
-
-## How to Use
-
-1. Clone or download the repository.
-2. Open `index.html` in your favorite browser.
-3. Click **Yes ❤️** or **No 🙊** and enjoy the interactive experience.
+[You can check it here.](https://beltranbetania.github.io/be-my-valentine/)
 
 ## Built With
 
